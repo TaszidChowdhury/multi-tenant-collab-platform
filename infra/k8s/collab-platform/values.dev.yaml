@@ -1,0 +1,51 @@
+imagePullPolicy: IfNotPresent
+
+ingress:
+  enabled: true
+  host: collab.local
+  tls: false
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
+gateway:
+  image: api-gateway:dev
+  replicas: 1
+
+auth:
+  image: auth-service:dev
+  replicas: 1
+
+chat:
+  image: chat-service:dev
+  replicas: 1
+
+file:
+  image: file-service:dev
+  replicas: 1
+
+postgres:
+  image: postgres:16
+  storage: 5Gi
+  user: collab
+  password: collab
+  database: collab
+
+redis:
+  image: redis:7
+
+minio:
+  image: minio/minio
+  accessKey: minioadmin
+  secretKey: minioadmin
+  bucket: collab-files
+
+otelCollector:
+  image: otel/opentelemetry-collector:0.104.0
+
+

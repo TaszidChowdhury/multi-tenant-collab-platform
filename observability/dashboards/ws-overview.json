@@ -1,0 +1,9 @@
+{
+  "title": "WebSocket Overview",
+  "panels": [
+    {"type": "timeseries", "title": "Active Sessions", "targets": [{"expr": "sum(ws_active_sessions)"}]},
+    {"type": "timeseries", "title": "Messages Broadcast", "targets": [{"expr": "sum(rate(ws_messages_broadcast_total[5m]))"}]}
+  ]
+}
+
+

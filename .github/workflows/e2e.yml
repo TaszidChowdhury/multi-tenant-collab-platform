@@ -1,0 +1,30 @@
+name: E2E
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+jobs:
+  e2e:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start docker-compose stack
+        run: |
+          docker compose -f infra/docker/compose.yml up -d --build
+          sleep 20
+      - name: Run Cypress smoke
+        run: |
+          cd tests/e2e
+          npm ci
+          npm run e2e
+      - name: Run k6 smoke
+        uses: grafana/k6-action@v0.3.1
+        with:
+          filename: tests/load/chat_broadcast.js
+          flags: --vus 10 --duration 10s
+      - name: Teardown
+        if: always()
+        run: docker compose -f infra/docker/compose.yml down -v
+
+

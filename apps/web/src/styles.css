@@ -1,0 +1,43 @@
+:root {
+  --bg: #0b1020;
+  --panel: #141a2e;
+  --panel-2: #0f1530;
+  --muted: #9aa4b2;
+  --text: #e6e9f0;
+  --primary: #4f7cff;
+  --primary-acc: #7ea0ff;
+  --border: #232a45;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+
+.btn {
+  background: var(--primary);
+  color: white;
+  border: 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.btn:disabled { opacity: .7; cursor: default; }
+.input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.sidebar {
+  background: var(--panel);
+  border-right: 1px solid var(--border);
+}
+.list li { padding: 8px 10px; border-radius: 8px; }
+.list li:hover { background: #1a2140; }

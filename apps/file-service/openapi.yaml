@@ -1,0 +1,40 @@
+openapi: 3.0.3
+info:
+  title: File Service API
+  version: 0.1.0
+servers:
+  - url: http://localhost:8083
+paths:
+  /files/presign-upload:
+    post:
+      summary: Presign upload URL
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, content_type, size]
+              properties:
+                name: { type: string }
+                content_type: { type: string }
+                size: { type: integer }
+      responses:
+        '200': { description: OK }
+  /files/{id}/presign-download:
+    get:
+      summary: Presign download URL
+      parameters:
+        - in: path
+          name: id
+          schema: { type: string, format: uuid }
+          required: true
+      responses:
+        '200': { description: OK }
+  /files:
+    get:
+      summary: List files
+      responses:
+        '200': { description: OK }
+
+

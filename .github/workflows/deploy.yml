@@ -1,0 +1,36 @@
+name: Deploy
+on:
+  workflow_dispatch:
+    inputs:
+      env:
+        description: "Environment values file"
+        required: false
+        default: infra/k8s/collab-platform/values.dev.yaml
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup kubectl
+        uses: azure/setup-kubectl@v4
+        with:
+          version: 'v1.30.1'
+      - name: Setup Helm
+        uses: azure/setup-helm@v4
+        with:
+          version: 'v3.14.4'
+      - name: Load kubeconfig
+        run: |
+          echo "Add step to load kubeconfig (e.g., from secret)"
+      - name: Helm upgrade/install
+        run: |
+          helm upgrade --install collab infra/k8s/collab-platform \
+            -f ${{ github.event.inputs.env || 'infra/k8s/collab-platform/values.dev.yaml' }}
+      - name: Post-deploy health checks
+        run: |
+          kubectl rollout status deploy/api-gateway --timeout=120s
+          kubectl rollout status deploy/auth-service --timeout=120s
+          kubectl rollout status deploy/chat-service --timeout=120s
+          kubectl rollout status deploy/file-service --timeout=120s
+
+

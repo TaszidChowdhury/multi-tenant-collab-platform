@@ -1,0 +1,51 @@
+imagePullPolicy: Always
+
+ingress:
+  enabled: true
+  host: collab.example.com
+  tls: true
+
+resources:
+  requests:
+    cpu: 250m
+    memory: 512Mi
+  limits:
+    cpu: 1000m
+    memory: 1024Mi
+
+gateway:
+  image: ghcr.io/owner/collab/api-gateway:latest
+  replicas: 2
+
+auth:
+  image: ghcr.io/owner/collab/auth-service:latest
+  replicas: 2
+
+chat:
+  image: ghcr.io/owner/collab/chat-service:latest
+  replicas: 3
+
+file:
+  image: ghcr.io/owner/collab/file-service:latest
+  replicas: 2
+
+postgres:
+  image: postgres:16
+  storage: 100Gi
+  user: collab
+  password: CHANGEME
+  database: collab
+
+redis:
+  image: redis:7
+
+minio:
+  image: minio/minio
+  accessKey: CHANGEME
+  secretKey: CHANGEME
+  bucket: collab-files
+
+otelCollector:
+  image: otel/opentelemetry-collector:0.104.0
+
+

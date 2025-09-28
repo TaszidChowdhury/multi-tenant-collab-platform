@@ -1,0 +1,56 @@
+openapi: 3.0.3
+info:
+  title: Chat Service API
+  version: 0.1.0
+servers:
+  - url: http://localhost:8082
+paths:
+  /channels:
+    get:
+      summary: List channels
+      responses:
+        '200': { description: OK }
+    post:
+      summary: Create channel
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name: { type: string }
+                is_private: { type: boolean }
+      responses:
+        '201': { description: Created }
+  /channels/{id}/messages:
+    get:
+      summary: List messages
+      parameters:
+        - in: path
+          name: id
+          schema: { type: string, format: uuid }
+          required: true
+        - in: query
+          name: limit
+          schema: { type: integer }
+        - in: query
+          name: before
+          schema: { type: string }
+      responses:
+        '200': { description: OK }
+    post:
+      summary: Post message
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [body]
+              properties:
+                body: { type: string }
+      responses:
+        '201': { description: Created }
+
+

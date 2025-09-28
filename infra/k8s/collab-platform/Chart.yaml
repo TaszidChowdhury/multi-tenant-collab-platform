@@ -1,0 +1,8 @@
+apiVersion: v2
+name: collab-platform
+description: Multi-tenant collab platform (gateway, auth, chat, file, postgres, redis, minio)
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+
+

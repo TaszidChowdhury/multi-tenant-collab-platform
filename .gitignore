@@ -1,0 +1,19 @@
+# Node
+node_modules/
+dist/
+
+# Java / Maven
+**/target/
+.mvn/
+
+# IDE
+.idea/
+.project
+.classpath
+.settings/
+*.iml
+
+# Env
+.env
+
+

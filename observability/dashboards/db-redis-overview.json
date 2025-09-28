@@ -1,0 +1,9 @@
+{
+  "title": "DB & Redis Overview",
+  "panels": [
+    {"type": "timeseries", "title": "DB Connections", "targets": [{"expr": "sum(jdbc_connections_active)"}]},
+    {"type": "timeseries", "title": "Redis Ops Latency", "targets": [{"expr": "histogram_quantile(0.95, sum by (le) (rate(redis_commands_latency_bucket[5m])))"}]}
+  ]
+}
+
+
