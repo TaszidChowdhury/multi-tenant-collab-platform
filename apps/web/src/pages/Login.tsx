@@ -28,9 +28,9 @@ export default function Login() {
 
   return (
     <div style={{ display: 'grid', placeItems: 'center', height: '100%' }}>
-      <div className="card" style={{ width: 420, padding: 24 }}>
-        <h2 style={{ marginTop: 0, marginBottom: 8 }}>Sign in</h2>
-        <p style={{ color: 'var(--muted)', marginTop: 0 }}>Use the demo credentials prefilled below.</p>
+      <div className="card" style={{ width: 460, padding: 28 }}>
+        <h2 style={{ marginTop: 0, marginBottom: 8, letterSpacing: .3 }}>Welcome back</h2>
+        <p style={{ color: 'var(--muted)', marginTop: 0 }}>Use the demo credentials pre‑filled below.</p>
         <form onSubmit={onSubmit} style={{ display: 'grid', gap: 12 }}>
           <label>
             <div style={{ marginBottom: 6 }}>Email</div>

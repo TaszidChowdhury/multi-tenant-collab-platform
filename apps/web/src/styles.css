@@ -41,3 +41,17 @@ body { margin: 0; background: var(--bg); color: var(--text); font-family: system
 }
 .list li { padding: 8px 10px; border-radius: 8px; }
 .list li:hover { background: #1a2140; }
+
+/* Layout helpers */
+.container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+/* Hero */
+.hero {
+  min-height: 100vh;
+  background: radial-gradient(1000px 600px at 10% -10%, #1b2350 0%, transparent 60%),
+              radial-gradient(1000px 600px at 110% 10%, #1a1f3f 0%, transparent 60%),
+              var(--bg);
+  display: grid; place-items: center;
+  padding: 32px;
+}
+.hero-inner { max-width: 720px; padding: 36px; text-align: center; }

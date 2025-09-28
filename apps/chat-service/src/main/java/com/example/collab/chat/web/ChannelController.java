@@ -15,15 +15,19 @@ public class ChannelController {
 
     @GetMapping
     public Flux<Map<String, Object>> list() {
-        return Flux.just(
-                Map.of("id", "00000000-0000-0000-0000-000000000001", "name", "#general", "created_at", Instant.now())
-        );
+        return Flux.fromIterable(ChatStore.listChannels());
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Mono<Map<String, Object>> create(@RequestBody Map<String, Object> body) {
-        return Mono.just(Map.of("id", "00000000-0000-0000-0000-000000000002", "name", body.get("name")));
+    public Mono<Map<String, Object>> create(@RequestBody Map<String, Object> body, @RequestHeader(value = "X-User-Role", required = false) String role) {
+        // Admin/Owner only in demo
+        if (role == null || !(role.equalsIgnoreCase(ChatStore.ROLE_ADMIN) || role.equalsIgnoreCase(ChatStore.ROLE_OWNER))) {
+            return Mono.error(new IllegalStateException("Only admins can create channels in this demo"));
+        }
+        String name = String.valueOf(body.getOrDefault("name", "new"));
+        boolean isPrivate = Boolean.parseBoolean(String.valueOf(body.getOrDefault("is_private", false)));
+        return Mono.just(ChatStore.createChannel(name, isPrivate));
     }
 }
 
